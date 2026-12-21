@@ -44,7 +44,7 @@ def tools_evaluator(*, output, expected_output, **kwargs):
 
 
 def experiment_pass_rate(*, item_results, **kwargs):
-    # упавшие примеры в item_results не попадают, поэтому делим на размер датасета
+    # упавших примеров в item_results нет
     total = len(dataset.items)
     passed = sum(evaluation.value for result in item_results for evaluation in result.evaluations)
     return Evaluation(

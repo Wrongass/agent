@@ -12,7 +12,7 @@ from referencing import Registry
 from referencing.exceptions import Unresolvable
 from urllib3.util import parse_url
 
-# pydantic предупреждает об аргументе schema в validate_json, на работу это не влияет
+# pydantic предупреждает об имени аргумента schema, на работу это не влияет
 warnings.filterwarnings("ignore", message='Field name "schema"')
 
 MAX_BODY = 2000
@@ -27,14 +27,13 @@ def is_public_host(host):
 def check_endpoint(url: str) -> str:
     """Отправляет GET-запрос на URL и возвращает статус, время ответа, content-type и начало тела."""
     try:
-        # requests разбирает адрес этим же парсером, поэтому проверяем тот хост, куда уйдет запрос
         parsed = parse_url(url)
         if parsed.scheme not in ("http", "https") or not parsed.host:
             return "Запрос не выполнен: нужен полный адрес с http или https."
         if not is_public_host(parsed.host.strip("[]")):
             return "Запрос не выполнен: localhost и внутренние адреса проверять нельзя."
 
-        # редирект может вести на внутренний адрес, поэтому сами по нему не переходим
+        # редирект может вести на внутренний адрес
         with requests.get(url, timeout=10, allow_redirects=False, stream=True) as response:
             raw = response.raw.read(MAX_BODY * 4, decode_content=True)
             body = raw.decode(response.encoding or "utf-8", errors="replace")
@@ -70,7 +69,6 @@ def validate_json(data: str, schema: str = "") -> str:
             return "Некорректная схема: ожидается JSON-объект."
         validator_class = validator_for(json_schema)
         validator_class.check_schema(json_schema)
-        # с пустым Registry внешние $ref не скачиваются
         validator = validator_class(json_schema, registry=Registry())
         errors = [f"{error.json_path}: {error.message}" for error in validator.iter_errors(document)]
     except json.JSONDecodeError as e:

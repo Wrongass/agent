@@ -34,7 +34,7 @@ pytest
 
 Чтобы продолжить старый диалог, передайте его идентификатор: `python chat.py chat-1a2b3c4d`.
 
-Для `demo.ipynb` локально нужен Jupyter (`pip install notebook`). В Colab загрузите в `/content` только `.env`, код ноутбук скачает из репозитория.
+Для `demo.ipynb` локально нужен Jupyter (`pip install notebook`). В Colab код скачивается из репозитория, ключи берутся из секретов Colab: `GIGACHAT_CREDENTIALS`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`.
 
 ## Демонстрация
 
