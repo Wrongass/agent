@@ -1,0 +1,14 @@
+langchain==1.2.10
+langchain-core==1.2.16
+langgraph==1.0.9
+langgraph-prebuilt==1.0.8
+langchain-gigachat==0.5.1
+gigachat==0.2.4
+langgraph-checkpoint-sqlite==3.0.3
+langfuse==4.17.0
+ddgs==9.10.0
+primp==0.15.0
+jsonschema==4.26.0
+python-dotenv==1.2.4
+requests
+pytest

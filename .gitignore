@@ -1,0 +1,10 @@
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.idea/
+*.iml
